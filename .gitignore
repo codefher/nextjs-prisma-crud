@@ -29,6 +29,7 @@ yarn-error.log*
 .env
 
 # prisma
+src/generated/prisma
 prisma/dev.db
 prisma/dev.db-journal
 prisma/dev.db-shm

@@ -1,29 +1,31 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, use } from 'react'
 
 function NewPage({ params }) {
   const router = useRouter()
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
 
+  const resolvedParams = params ? use(params) : {}
+
   useEffect(() => {
-    if (params.id) {
-      fetch(`/api/tasks/${params.id}`)
+    if (resolvedParams.id) {
+      fetch(`/api/tasks/${resolvedParams.id}`)
         .then(res => res.json())
         .then(data => {
           setTitle(data.title)
           setDescription(data.description)
         })
     }
-  }, [])
+  }, [resolvedParams.id])
 
   const onSubmit = async e => {
     e.preventDefault()
 
-    if (params.id) {
-      const res = await fetch(`/api/tasks/${params.id}`, {
+    if (resolvedParams.id) {
+      const res = await fetch(`/api/tasks/${resolvedParams.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -31,7 +33,6 @@ function NewPage({ params }) {
         body: JSON.stringify({ title, description })
       })
       const data = await res.json()
-      // console.log(data)
     } else {
       const res = await fetch('/api/tasks', {
         method: 'POST',
@@ -83,12 +84,12 @@ function NewPage({ params }) {
             Crear
           </button>
 
-          {params.id && (
+          {resolvedParams.id && (
             <button
               className="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded ml-auto"
               type="button"
               onClick={async () => {
-                await fetch(`/api/tasks/${params.id}`, {
+                await fetch(`/api/tasks/${resolvedParams.id}`, {
                   method: 'DELETE'
                 })
                 router.refresh()

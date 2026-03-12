@@ -9,17 +9,20 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@prisma/client": "^5.22.0",
-    "next": "13.5.11",
-    "react": "^18",
-    "react-dom": "^18"
+    "@prisma/adapter-better-sqlite3": "^7.4.2",
+    "@prisma/client": "^7.4.2",
+    "better-sqlite3": "^12.6.2",
+    "dotenv": "^17.3.1",
+    "next": "^15.5.12",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "autoprefixer": "^10",
-    "eslint": "^8",
-    "eslint-config-next": "13.5.11",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^15.5.12",
     "postcss": "^8",
-    "prisma": "^5.22.0",
+    "prisma": "^7.4.2",
     "tailwindcss": "^3"
   }
 }
